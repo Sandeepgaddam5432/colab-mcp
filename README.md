@@ -29,7 +29,7 @@ phone assistant  ──HTTPS──▶  trycloudflare.com  ──▶  cloudflared
    ```
    kelivo mcp add --name colab --transport http \
      --url https://xxxx-xxxx.trycloudflare.com/mcp \
-     --headers '{"Authorization":"Bearer colab-xxxxxxxxxxxxxxxxxxxx"}'
+     --headers '{"Authorization":"Bearer <TOKEN>"}'
    ```
 
 Keep the Colab tab open + the last cell running. If the runtime dies, `Run all` again and send the new URL (the token stays the same).
@@ -62,7 +62,7 @@ Keep the Colab tab open + the last cell running. If the runtime dies, `Run all` 
 ## Notes / limits
 
 - **Free Colab is not an always-on server**: idle ≈ 90 min, max session ≈ 12 h, and the VM can be recycled any time. Runtime dies → Run all again → new URL.
-- **Token**: every request must send `Authorization: Bearer <TOKEN>`; anything without it gets `401`. Change the token in the last cell if you want.
+- **Token**: every request must send `Authorization: Bearer <TOKEN>`. The token is random per session (generated in the last cell, never stored in the repo) and dies with the runtime; anything without it gets `401`.
 - **Files** live in `/content` and are lost when the runtime dies — mount Drive (`drive.mount('/content/drive')`, commented line in the last cell) or push results to GitHub/Drive if you need to keep them.
 - **Colab ToS**: use it for interactive compute you are working on (the same thing Google's own `googlecolab/colab-mcp` does). Don't turn it into an always-on public service.
 - **Stable URL** (optional): a `trycloudflare.com` URL changes every session. For a fixed hostname use a named Cloudflare tunnel (`cloudflared tunnel run --token …`) or `ngrok http --url=<your-free-static-domain> 8765`.
