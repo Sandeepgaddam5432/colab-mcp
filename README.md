@@ -53,6 +53,12 @@ Keep the Colab tab open + the last cell running. If the runtime dies, `Run all` 
 - `colab_mcp_server.py` — the FastMCP server + cloudflared quick-tunnel launcher
   (can also be run anywhere: `COLAB_MCP_TOKEN=secret python colab_mcp_server.py --tunnel`)
 
+## Auth / credentials
+
+- **No GCP credentials are needed.** No service-account JSON, no OAuth client secret, no API key: the only Google auth in the loop is your normal Colab browser login (Google OAuth). The MCP endpoint is protected by the random bearer token printed in the notebook.
+- If notebook code needs Google APIs (Drive, GCS), run the optional cell **before** the last cell: `auth.authenticate_user()` (Colab OAuth popup, keyless) and/or `drive.mount('/content/drive')`.
+- Keep secrets in **Colab Secrets** (🔑 icon in the left sidebar) and read them with `userdata.get('NAME')` — not pasted into cells, and not in phone env vars.
+
 ## Notes / limits
 
 - **Free Colab is not an always-on server**: idle ≈ 90 min, max session ≈ 12 h, and the VM can be recycled any time. Runtime dies → Run all again → new URL.
